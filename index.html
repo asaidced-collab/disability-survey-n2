@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استطلاع للرأي حول قضايا الإعاقة الذهنية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142b4a;background:var(--bg,#f6f0e4);font:16px/1.55 Tahoma,Arial,sans-serif}main{max-width:640px;margin:auto;padding:16px 12px 36px}header{border-bottom:1px solid #a9926d;padding:0 3px 10px}h1{font-size:clamp(21px,5vw,28px);margin:0}h2{font-size:20px;margin:0}p{margin:7px 0 10px}.card,.intro{padding:12px;background:#fffdf8;border:1px solid #cabea6;border-radius:12px;margin:8px 0}.card.done{background:#eeebe3}.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}.choices{display:grid;gap:5px;margin-top:8px}.choice{display:flex;align-items:center;gap:7px;padding:7px 9px;min-height:44px;border:1px solid #a99c87;border-radius:8px;background:#fffdf8;cursor:pointer}.grid .choice{justify-content:center;text-align:center;padding:3px;font-size:13px;position:relative}.grid input{position:absolute;opacity:0}.grid .choice:has(:checked){background:#142b4a;color:white}.choice:has(:checked){border-color:#142b4a;box-shadow:inset 0 0 0 1px #142b4a}.choice:has(:focus-visible),button:focus-visible{outline:3px solid #9b6b35;outline-offset:2px}input{accent-color:#142b4a}.detail{width:100%;font:inherit;padding:7px;margin-top:7px}legend{font-weight:bold;line-height:1.45;padding:0}fieldset{border:0;min-width:0;padding:0;margin:0}.mark{color:#286451}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button{font:inherit;min-height:44px;padding:7px 12px;border:1px solid #142b4a;border-radius:8px;background:#fffdf8;color:#142b4a;cursor:pointer}.primary{background:#142b4a;color:white}button:disabled{opacity:.5;cursor:default}.status,.note{font-size:14px}.description{margin-bottom:10px}
+@media(max-width:375px){.grid:has(.choice:nth-child(5)){grid-template-columns:1fr}.grid:has(.choice:nth-child(5)) .choice{justify-content:flex-start;padding-inline:9px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.description{white-space:pre-line}.qualifier{background:#efe0b8;border-radius:3px;padding-inline:2px}.property{color:#a11929;font-weight:700}progress{display:block;width:100%;height:9px;accent-color:#2d716b;margin-bottom:12px}.waiting .choices{display:none}.card.done{background:#eeebe3}.card{scroll-margin:12px}
+.waiting-card .choices{visibility:hidden}.waiting-card .note{visibility:hidden}[hidden]{display:none!important}.choice:has(:checked){background:#e6edf5}.grid .choice:has(:checked){background:#142b4a}</style></head><body><main><div id="screen"></div></main>
+<script>
+const opening=["الأستاذة المحترمة، الأستاذ المحترم، تحية طيبة.", "عرف النظام التربوي المغربي في السنوات الأخيرة عدة تغيرات تخص موضوع التربية الدامجة والإعاقة، ورأي الأستاذ الممارس في القسم مهم في تقييم أثر هذه التغيرات.", "في هذا البحث الجامعي، أسعى بوصفي زميلاً ممارساً إلى توثيق آرائنا نحن الأساتذة، وتقديم وجهة نظرنا في ما تشهده المنظومة التربوية من تغيرات.", "يهدف هذا البحث الجامعي إلى التعرّف على آراء أساتذة التعليم الابتدائي بشأن الإعاقة الذهنية وتمدرس التلاميذ ذوي الإعاقة الذهنية في المغرب، سواء سبق لهم التدريس في إطار التربية الدامجة أم لم يسبق لهم ذلك.", "مشاركتك طوعية. يمكنك التوقف في أي وقت. تُعامل إجاباتك بسرية وتُستخدم لأغراض البحث. أجب بحسب رأيك وتجربتك. ليست هناك إجابات صحيحة أو خاطئة.", "لمزيد من المعلومات، يمكن التواصل مع الباحث:", "a.said.ced@uca.ac.ma"],data=[{"id": 1, "text": "هل تُعدّ الإعاقة الذهنية دائمًا وفي جميع الحالات تأخرًا ذهنيًا؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 2, "text": "هل الإعاقة الذهنية دائمًا وفي جميع الحالات مرض يتطلب علاجًا؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 3, "text": "هل تُعدّ الإعاقة الذهنية دائمًا وفي جميع الحالات شكلًا من أشكال الجنون؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 4, "text": "هل تقترن الإعاقة الذهنية دائمًا وفي جميع الحالات بقصور في القدرات الذهنية؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 5, "text": "هل ترتبط الإعاقة الذهنية دائمًا وفي جميع الحالات بصعوبات في الفهم؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 6, "text": "هل يواجه الشخص ذو الإعاقة الذهنية دائمًا وفي جميع الحالات صعوبة في التواصل مع الآخرين؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 7, "text": "هل تقترن الإعاقة الذهنية دائمًا وفي جميع الحالات باضطراب حركي أو حسّي؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 8, "text": "هل يستدعي التعامل مع الشخص ذي الإعاقة الذهنية دائمًا وفي جميع الحالات الحذر مما قد يصدر عنه؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 9, "text": "هل ترتبط الإعاقة الذهنية دائمًا وفي جميع الحالات باحتياجات تختلف عن احتياجات بقية الناس؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 10, "text": "هل يحتاج الشخص ذو الإعاقة الذهنية دائمًا وفي جميع الحالات إلى مساعدة الآخرين في أداء أنشطته اليومية؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 11, "text": "هل تقترن الإعاقة الذهنية دائمًا وفي جميع الحالات بصعوبة في التعلم المدرسي؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 12, "text": "هل تقتضي الإعاقة الذهنية دائمًا وفي جميع الحالات تكوينًا خاصًا للأستاذ الذي يدرّس التلميذ؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 13, "text": "هل يفرض تدريس تلميذ ذي إعاقة ذهنية دائمًا وفي جميع الحالات عبئًا إضافيًا على الأستاذ؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 14, "text": "هل يضطرب سير الحصة دائمًا وفي جميع الحالات عند تدريس تلميذ ذي إعاقة ذهنية؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 15, "text": "هل تثير الإعاقة الذهنية دائمًا وفي جميع الحالات الشفقة تجاه الشخص المعني؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 16, "text": "هل ترتبط الإعاقة الذهنية دائمًا وفي جميع الحالات بمعاناة نفسية لدى الشخص؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 17, "text": "هل تُشكّل الإعاقة الذهنية دائمًا وفي جميع الحالات عبئًا على أسرة الشخص؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 18, "text": "هل تُعدّ الإعاقة الذهنية دائمًا وفي جميع الحالات أحد أوجه الاختلاف الطبيعي بين الناس؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 19, "text": "هل تُعدّ الإعاقة الذهنية دائمًا وفي جميع الحالات اضطرابًا عقليًا؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 20, "text": "هل تستلزم الإعاقة الذهنية دائمًا وفي جميع الحالات التمدرس في قسم خاص منفصل؟", "choices": ["لا، قطعًا", "بالأحرى لا", "بالأحرى نعم", "نعم، قطعًا"], "multi": false}, {"id": 21, "text": "هل سبق أن درّست تلميذًا في وضعية إعاقة ذهنية في إطار التربية الدامجة؟", "choices": ["نعم، أدرّس حاليًا تلميذًا واحدًا على الأقل في هذه الوضعية", "نعم، سبق لي ذلك، لكن لا أدرّس حاليًا أي تلميذ في هذه الوضعية", "لا، لم يسبق لي ذلك، لكنني درّست تلاميذ في وضعيات إعاقة أخرى", "لا، لم يسبق لي تدريس تلاميذ في وضعية إعاقة، أيًّا كان نوعها"], "multi": false}, {"id": 22, "text": "ما عدد المواسم الدراسية التي درّست فيها تلميذًا واحدًا على الأقل في وضعية إعاقة ذهنية؟\nاحتسب كل موسم مرة واحدة، بما فيه الموسم الحالي إن كنت تدرّس فيه تلميذًا في هذه الوضعية.", "choices": ["موسم واحد", "موسمان", "3 مواسم", "4 مواسم", "5 مواسم", "6 مواسم", "أكثر من 6 مواسم"], "multi": false}, {"id": 23, "text": "أعتمد المشروع البيداغوجي الفردي (PPI) إطارًا لتنظيم التدخل التربوي مع التلميذ.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا", "غير متاح"], "multi": false}, {"id": 24, "text": "أحدد في تخطيطي ما يشتغل عليه التلميذ داخل القسم وما يحتاج فيه إلى تعلمات داعمة.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 25, "text": "أجمع معطيات عن قدرات التلميذ وحاجاته من أكثر من مصدر، مثل الملاحظة الصفية أو الأسرة أو الوثائق المتاحة.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 26, "text": "عند التخطيط لعمل التلميذ، أستحضر إجراءات الدمج المعتمدة في المؤسسة وأرجع إليها.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا", "غير متاح"], "multi": false}, {"id": 27, "text": "أجزّئ المهمة التعليمية المقدمة للتلميذ إلى خطوات صغيرة متدرجة.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 28, "text": "أستخدم كلمات بسيطة وجملاً قصيرة عند توجيه التعليمات إلى التلميذ.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 29, "text": "أستخدم أشياء ملموسة أو صورًا أو بطاقات في الشرح للتلميذ.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 30, "text": "أربط التعلمات المقدمة للتلميذ بأمثلة أو مواقف من حياته اليومية.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 31, "text": "أقدّم نموذجا قصيرا للمهمة قبل أن أطلب من التلميذ إنجازها.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 32, "text": "أعتمد نظام التحفيز والمكافآت مع التلميذ (كلمات تشجيع، تصفيق، شارات...)", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 33, "text": "في المراقبة المستمرة للتلميذ، أعدل طبيعة الأسئلة وزمن الإنجاز.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 34, "text": "بعد التقويم، أدوّن ما تحقق من الأهداف الفردية للتلميذ والصعوبات التي ظهرت.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 35, "text": "بعد التقويم، أحدد أنشطة دعم أو معالجة مناسبة للصعوبات التي ظهرت لدى التلميذ.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 36, "text": "أنسّق مع المتدخّلين المتخصّصين المتاحين (أستاذ (ة) قاعة موارد، مختصّ، مفتش..) في تكييف إجراءات التقويم", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا", "غير متاح"], "multi": false}, {"id": 37, "text": "أتقاسم مع الأسرة ملاحظات محددة عن تقدم التلميذ أو صعوبة ظهرت لديه.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 38, "text": "في تعاملي مع التلميذ، أحافظ على ترتيب واضح ومتكرر لأنشطة الحصة.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 39, "text": "عند تنظيم عمل ثنائي أو جماعي، أُسنِد للتلميذ مهمة محددة ينجزها مع زميل أو أكثر.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 40, "text": "أنظم أنشطة صفية للتعريف بالإعاقة والحد من الوصم أو السخرية.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا"], "multi": false}, {"id": 41, "text": "أشرك التلميذ في بعض أنشطة الحياة المدرسية.", "choices": ["لا، أبدًا", "نادرًا", "أحيانًا", "غالبًا", "دائمًا", "غير متاح"], "multi": false}, {"id": 42, "text": "هذه الممارسات الدامجة يمكن أن تساعدني على تعلّم أشياء جديدة في عملي.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 43, "text": "هذه الممارسات الدامجة يمكن أن تكون تجربة مفيدة لتعلّمي المهني.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 44, "text": "هذه الممارسات الدامجة يمكن أن تساعدني على اكتشاف أنني قادر على القيام بأمور جديدة في عملي.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 45, "text": "هذه الممارسات الدامجة يمكن أن تساعدني على التركيز على أداء عملي جيدًا.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 46, "text": "هذه الممارسات الدامجة يمكن أن تعوق تحقيق ما أسعى إلى إنجازه في عملي.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 47, "text": "هذه الممارسات الدامجة يمكن أن تحدّ مما أستطيع القيام به في عملي.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 48, "text": "هذه الممارسات الدامجة يمكن أن تحدّ من جودة أدائي في العمل.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 49, "text": "هذه الممارسات الدامجة يمكن أن تعوق إتقاني لبعض المهام الصعبة في عملي.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 50, "text": "تطبيق هذه الممارسات الدامجة يمكن أن يكون تجربة سلبية بالنسبة إليّ.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 51, "text": "تطبيق هذه الممارسات الدامجة يمكن أن يؤدي إلى نتائج سلبية.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 52, "text": "تطبيق هذه الممارسات الدامجة يمكن أن يؤثّر فيّ سلبًا.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 53, "text": "تجعلني هذه الممارسات الدامجة أشكّ في قدرتي على التعامل مع ما تتطلبه مني.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 54, "text": "تجعلني هذه الممارسات الدامجة أشكّ في أن أمامي فرصة للنجاح في عملي.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 55, "text": "تجعلني هذه الممارسات الدامجة أشكّ في أن لي قيمة مميزة في عملي بوصفي أستاذًا.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 56, "text": "بناءً على تجربتك خلال الموسم الدراسي الذي أجبت عنه، حين تقارن بين متطلبات تطبيق الممارسات التربوية الدامجة (مثل وقت التحضير والجهد اللازم لتكييف التدريس) والموارد المتاحة لك لتطبيقها (مثل الوسائل التعليمية ودعم الزملاء أو المختصين)، كيف تصف الأمر؟", "choices": ["المتطلبات تفوق الموارد المتاحة بكثير.", "المتطلبات تفوق الموارد المتاحة قليلًا.", "المتطلبات والموارد المتاحة متكافئة تقريبًا.", "المتطلبات أقلّ قليلًا من الموارد المتاحة.", "المتطلبات أقلّ بكثير من الموارد المتاحة."], "multi": false}, {"id": 57, "text": "إذا أُتيحت لك حرية الاختيار، هل ستختار تدريس تلاميذ في وضعية إعاقة ذهنية مرة أخرى؟", "choices": ["نعم، بالتأكيد", "نعم", "لم أحسم اختياري", "لا", "لا، بالتأكيد"], "multi": false}, {"id": 58, "text": "في تقديري، التغيير الذي أحدثته التربية الدامجة في ممارسات التدريس أصبح نهائيًا، والعودة إلى الممارسات التي سبقت اعتماد التربية الدامجة لم تعد ممكنة.", "choices": ["أعارض بشدة", "أعارض", "محايد", "أوافق", "أوافق بشدة"], "multi": false}, {"id": 59, "text": "إلى أي فئة عمرية تنتمي؟", "choices": ["أقل من 30 سنة", "من 30 إلى 39 سنة", "من 40 إلى 49 سنة", "50 سنة فأكثر"], "multi": false}, {"id": 60, "text": "الجنس", "choices": ["ذكر", "أنثى"], "multi": false}, {"id": 61, "text": "ما أقدميتك في تدريس التعليم الابتدائي؟", "choices": ["أقل من 5 سنوات", "من 5 إلى 9 سنوات", "من 10 إلى 19 سنة", "20 سنة فأكثر"], "multi": false}, {"id": 62, "text": "منذ التحاقك بالعمل في التعليم الابتدائي، في أيّ من المجالات الآتية استفدت من تكوين مستمر؟", "choices": ["التربية الدامجة", "الإعاقة بوجه عام", "الإعاقة الذهنية تحديدًا", "لم أستفد من تكوين في هذه المجالات"], "multi": true}, {"id": 63, "text": "إجمالًا، ما مدى فائدة التكوين المستمر الذي تلقيته في هذه المجالات لعملك في التعليم الابتدائي؟", "choices": ["غير مفيد إطلاقًا", "قليل الفائدة", "متوسط الفائدة", "مفيد", "مفيد جدًا"], "multi": false}, {"id": 64, "text": "خارج عملك في التعليم المدرسي، هل سبق أن تعاملت مباشرةً مع شخص في وضعية إعاقة ذهنية؟", "choices": ["لا", "في إطار أسري (أقارب)", "في إطار صداقة أو معرفة شخصية", "في إطار عمل أو تطوع", "في إطار آخر (اذكره)"], "multi": true}, {"id": 65, "text": "ما أعلى شهادة دراسية حصلت عليها؟", "choices": ["البكالوريا", "الإجازة", "الماستر (أو ما يعادله)", "الدكتوراه", "غيره: اذكره باختصار"], "multi": false}],meta={"1": ["آراؤك الشخصية حول الإعاقة الذهنية", "ستقرأ أسئلة تتضمن أوصافًا مرتبطة بالإعاقة الذهنية. حدّد، بحسب رأيك الشخصي، هل الوصف الوارد في كل سؤال ينطبق على الإعاقة الذهنية دائمًا وفي جميع الحالات، أي مهما اختلف الشخص أو السياق. إذا رأيت أن الوصف ينطبق في بعض الحالات فقط، فاختر إحدى إجابتي «لا» وذلك بحسب درجة تأكّدك.", "#f1ede2"], "21": ["الخبرة في التدريس", "في هذه الاستمارة، يُقصد بالتلميذ في وضعية إعاقة ذهنية التلميذ الذي أبلغتك إدارة المؤسسة بأنه في هذه الوضعية، استنادًا إلى الوثائق المعتمدة لديها.", "#edf2f6"], "23": ["الممارسات التربوية الدامجة", "هذا ليس تقييما لأدائك المهني، بل مجرد استطلاع لما يطبقه كل أستاذ من الممارسات التربوية الدامجة.\nرجاء، حدّد تواتر تطبيقك الفعلي لكل ممارسة. إذا كنت تدرّس حاليًا تلميذًا أو أكثر في وضعية إعاقة ذهنية، فأجب عن الموسم الحالي. وإذا سبق لك تدريسهم، فأجب عن آخر موسم درّستهم فيه.\nيُقصد بالتلميذ هنا التلميذ في وضعية إعاقة ذهنية وفق التعريف الوارد قبل سؤال الخبرة.\nلا، أبدًا / نادرًا / أحيانًا / غالبًا / دائمًا.\nفي البنود التي يظهر فيها خيار «غير متاح»، اختره إذا غاب المورد أو الشرط اللازم للقيام بالفعل.", "#eaf1eb"], "42": ["وجهة نظرك في الممارسات الدامجة", "فكّر في الممارسات التربوية الدامجة التي طبّقتها مع التلاميذ في وضعية إعاقة ذهنية، خلال الموسم الدراسي الذي أجبت عنه في القسم السابق. ثم حدّد درجة موافقتك على كل عبارة بحسب تجربتك الشخصية.", "#f2ebe3"], "56": ["متطلبات تطبيق الممارسات الدامجة والموارد المتاحة", "", "#f2ebe3"], "57": ["الاستعداد لتكرار التجربة", "أجب بالاستناد إلى تجربتك الميدانية.", "#f1eaf2"], "58": ["استمرارية التربية الدامجة", "ما رأيك في هذه العبارة؟", "#e9eff5"], "59": ["المعطيات العامة", "اختر إجابة واحدة، إلا إذا أُشير إلى إمكان اختيار أكثر من إجابة.", "#eef0e9"]},sections=[[1,20],[21,22],[23,41],[42,55],[56,56],[57,57],[58,58],[59,65]];
+const root=document.querySelector('#screen'),answers=new Map(),details=new Map();
+let current=0,timer,revealTimer,review=false;
+const introduced=new Set();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qualifier='دائمًا وفي جميع الحالات';
+const endpoint='https://script.google.com/macros/s/AKfycbwP9xahczKCVhkG8mhh2-Zk4GldSZ1iXNp9qlSY4u0RDICXKJ_j8h2IelZHmd43P1nFPg/exec';
+let submissionId;
+function finish(pages){
+ const record=pages.flatMap(page=>page.items.map(q=>({id:q.id,choices:answers.get(q.id),detail:details.get(q.id)})));
+ submissionId ||= crypto.randomUUID();
+ root.innerHTML='<section class="intro"><h2 tabindex="-1">جارٍ تسجيل إجاباتك…</h2><p role="status">انتظر تأكيد الحفظ.</p></section>';
+ focus();
+ const frame=document.createElement('iframe');
+ frame.hidden=true;
+ frame.name='survey-receipt';
+ document.body.append(frame);
+ const form=document.createElement('form');
+ form.method='POST';form.action=endpoint;form.target=frame.name;form.hidden=true;
+ const field=document.createElement('input');
+ field.type='hidden';field.name='payload';field.value=JSON.stringify({id:submissionId,answers:record});
+ form.append(field);document.body.append(form);
+ function complete(ok){
+  clearTimeout(timeout);window.removeEventListener('message',receive);
+  form.remove();frame.remove();
+  root.innerHTML=ok
+   ?'<section class="intro"><h2 tabindex="-1">لقد تم تسجيل إجابتك بنجاح، شكرًا لكم.</h2></section>'
+   :'<section class="intro"><h2 tabindex="-1">لم نتلقّ تأكيد حفظ الإجابات</h2><p>لا تزال إجاباتك في هذه الصفحة. يمكنك إعادة محاولة الإرسال.</p><button class="primary" id="retry">إعادة الإرسال</button></section>';
+  if(!ok)root.querySelector('#retry').onclick=()=>finish(pages);
+  focus();
+ }
+ function receive(event){
+  const hostname=new URL(event.origin==='null'?'https://invalid.example':event.origin).hostname;
+  if(hostname!=='script.google.com'&&!hostname.endsWith('.googleusercontent.com')&&hostname!=='googleusercontent.com')return;
+  const msg=event.data;
+  if(msg?.type==='survey-save'&&msg.id===submissionId)complete(msg.ok===true);
+ }
+ window.addEventListener('message',receive);
+ const timeout=setTimeout(()=>complete(false),25000);
+ form.submit();
+}
+function questionText(q){return esc(q.text);}
+function descriptionText(start,text){
+ const escaped=esc(text);
+ return start===1?escaped.replace(/دائمًا وفي جميع الحالات، أي مهما اختلف الشخص أو السياق/,'<strong class="property">$&</strong>'):escaped;
+}
+function route(){
+ const eligible=[0,1].includes(answers.get(21)?.[0]);
+ return sections.flatMap(([start,end])=>{
+  const items=data.filter(q=>q.id>=start&&q.id<=end&&(((q.id!==22&&!(q.id>=23&&q.id<=58))||eligible)&&(q.id!==63||answers.get(62)?.some(value=>value<3))));
+  if(start===59)return [items.slice(0,3),...items.slice(3).map(item=>[item])].map(items=>({start,items}));
+  const size=start===21?1:3;
+  return Array.from({length:Math.ceil(items.length/size)},(_,i)=>({start,items:items.slice(i*size,i*size+size)}));
+ });
+}
+function focus(){window.scrollTo(0,0);root.querySelector('h2').focus({preventScroll:true});}
+function home(){
+ clearTimeout(timer);root.classList.remove('waiting');document.body.style.removeProperty('--bg');
+ root.innerHTML='<section class="intro"><h2 class="sr" tabindex="-1">تقديم البحث</h2>'+opening.map(t=>'<p>'+esc(t)+'</p>').join('')+'<div class="actions"><button class="primary" id="yes">أوافق على المشاركة</button><button id="no">لا أوافق على المشاركة</button></div></section>';
+ root.querySelector('#yes').onclick=()=>{
+  root.innerHTML='<section class="intro"><h2 tabindex="-1">شكرًا لموافقتك على المشاركة</h2><p>ستنتقل الاستمارة تلقائيًا بعد اكتمال إجابات الدفعة. في الاختيار المتعدد، اضغط «التالي» بعد تحديد كل الإجابات التي تنطبق عليك.</p></section>';
+  focus();timer=setTimeout(render,2500);
+ };
+ root.querySelector('#no').onclick=()=>{root.innerHTML='<section class="intro"><h2 tabindex="-1">شكرًا لوقتك</h2><p>نتفهّم قرارك ونحترم اختيارك.</p><button id="home">العودة إلى البداية</button></section>';focus();root.querySelector('#home').onclick=home;};
+}
+function render(){
+ clearTimeout(timer);clearTimeout(revealTimer);
+ const pages=route(),page=pages[current];
+ if(!page){
+  finish(pages);
+  return;
+ }
+ const [title,description,color]=meta[page.start];
+ document.body.style.setProperty('--bg',color);
+ const hasIntroduction=[1,21,23,42].includes(page.start);
+ if(hasIntroduction&&!introduced.has(page.start)){
+  root.innerHTML='<h2 tabindex="-1">'+title+'</h2><p class="description">'+descriptionText(page.start,description)+'</p><div class="actions"><button class="primary" id="begin">لنبدأ</button></div>';
+  const button=root.querySelector('#begin');
+  
+  button.onclick=()=>{introduced.add(page.start);render();};
+  focus();return;
+ }
+ const previouslyCompleted=page.items.every(q=>answers.get(q.id)?.length);
+ const sequential=!review&&!previouslyCompleted;
+ const autoMulti=page.items.some(q=>q.multi);
+ const manual=review||autoMulti;
+ const answered=q=>(answers.get(q.id)?.length??0)>0&&(!q.choices.some((x,n)=>/اذكره|اذكر/.test(x)&&answers.get(q.id)?.includes(n))||Boolean(details.get(q.id)?.trim()));
+ root.innerHTML='<h2 tabindex="-1">'+title+'</h2><p class="description">'+descriptionText(page.start,description)+'</p><p id="status" class="status" role="status"></p><progress id="progress" aria-label="التقدم في الاستمارة"></progress>'+page.items.map(q=>{
+  const compact=[1,23,42,58].includes(page.start);
+  return '<div class="card" data-id="'+q.id+'"><fieldset><legend><span class="mark" aria-hidden="true"></span>'+q.id+'. '+questionText(q)+'</legend>'+(q.multi?'<p class="note">'+'يمكن اختيار أكثر من إجابة. اضغط «التالي» بعد إكمال اختياراتك.'+'</p>':'')+'<div class="choices '+(compact?'grid':'')+'" style="--n:'+Math.min(q.choices.length,5)+'">'+q.choices.map((label,n)=>'<label class="choice"><input type="'+(q.multi?'checkbox':'radio')+'" name="q'+q.id+'" value="'+n+'" '+(answers.get(q.id)?.includes(n)?'checked':'')+'><span>'+esc(label)+'</span></label>').join('')+'</div>'+(q.choices.some(x=>/اذكره|اذكر/.test(x))?'<input class="detail" aria-label="اذكر الإجابة الأخرى" placeholder="اذكرها باختصار" value="'+esc(details.get(q.id)||'')+'" hidden>':'')+'</fieldset></div>';
+ }).join('')+'<div class="actions">'+(current?'<button id="back">مراجعة إجابات الدفعة السابقة</button>':'')+(manual?'<button class="primary" id="next">التالي</button>':'')+'</div>';
+ function step(){review=false;current++;render();}
+ function presentNext(){
+  const nextItem=page.items.find(q=>!answered(q));
+  if(!nextItem)return;
+  const card=root.querySelector('[data-id="'+nextItem.id+'"]');
+  if(!card.hidden)return;
+  card.hidden=false;
+  if(page.start!==59)card.classList.add('waiting-card');
+  card.scrollIntoView({block:'nearest',behavior:'instant'});
+  clearTimeout(revealTimer);
+  if(page.start!==59)revealTimer=setTimeout(()=>card.classList.remove('waiting-card'),2000);
+ }
+ if(sequential){
+  for(const card of root.querySelectorAll('.card'))card.hidden=true;
+  presentNext();
+ }
+ function update(schedule=false,delay=autoMulti?3000:1000){
+  clearTimeout(timer);
+  for(const q of page.items){
+   const card=root.querySelector('[data-id="'+q.id+'"]'),done=answered(q);
+   card.classList.toggle('done',done);card.querySelector('.mark').textContent=done?'✓ ':'';
+   const detail=card.querySelector('.detail');if(detail)detail.hidden=!q.choices.some((x,n)=>/اذكره|اذكر/.test(x)&&answers.get(q.id)?.includes(n));
+  }
+  const count=page.items.filter(answered).length;
+  root.querySelector('#status').textContent='الدفعة '+(current+1)+' من '+route().length+' — '+count+' من '+page.items.length+' مجاب عنها';
+  const progress=root.querySelector('#progress');
+  const active=route().flatMap(p=>p.items);
+  progress.max=active.length;progress.value=active.filter(answered).length;
+  const next=root.querySelector('#next');if(next)next.disabled=count!==page.items.length;
+  if(schedule&&count===3&&page.items.length===3){
+   const reviewButton=root.querySelector('#back');
+   if(reviewButton)reviewButton.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  if(schedule&&!manual&&count===page.items.length)timer=setTimeout(step,delay);
+ }
+ for(const q of page.items){
+  const card=root.querySelector('[data-id="'+q.id+'"]');
+  card.onchange=e=>{
+   if(e.target.type!=='checkbox'&&e.target.type!=='radio')return;
+   const inputs=[...card.querySelectorAll('input[name]')];
+   if(q.multi&&e.target.checked){
+    const exclusive=inputs.find(x=>/^(لا$|لم أستفد)/.test(q.choices[+x.value]));
+    if(exclusive){if(e.target===exclusive)inputs.filter(x=>x!==exclusive).forEach(x=>x.checked=false);else exclusive.checked=false;}
+   }
+   answers.set(q.id,inputs.filter(x=>x.checked).map(x=>+x.value));update(true);
+   if(sequential&&answered(q)){
+    presentNext();
+   }
+  };
+  const detail=card.querySelector('.detail');if(detail){detail.oninput=()=>{details.set(q.id,detail.value);update(true,3000);if(sequential&&answered(q))presentNext();};detail.onchange=()=>{update(true);if(sequential&&answered(q))presentNext();};detail.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();detail.blur();}};}
+ }
+ const back=root.querySelector('#back');if(back)back.onclick=()=>{review=true;current--;render();};
+ const next=root.querySelector('#next');if(next)next.onclick=step;
+ update(previouslyCompleted);focus();
+}
+home();
+</script></body></html>
